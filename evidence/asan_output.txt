@@ -1,0 +1,47 @@
+whisper_init_from_buffer_with_params_no_state: loading model from buffer
+whisper_init_with_params_no_state: use gpu    = 0
+whisper_init_with_params_no_state: flash attn = 1
+whisper_init_with_params_no_state: gpu_device = 0
+whisper_init_with_params_no_state: dtw        = 0
+register_backend: registered backend CPU (1 devices)
+register_device: registered device CPU (AMD EPYC 9355P 32-Core Processor)
+whisper_init_with_params_no_state: devices    = 1
+whisper_init_with_params_no_state: backends   = 1
+whisper_model_load: loading model
+whisper_model_load: n_vocab       = 103
+whisper_model_load: n_audio_ctx   = 0
+whisper_model_load: n_audio_state = 0
+whisper_model_load: n_audio_head  = 0
+whisper_model_load: n_audio_layer = 0
+whisper_model_load: n_text_ctx    = 0
+whisper_model_load: n_text_state  = 0
+whisper_model_load: n_text_head   = 0
+whisper_model_load: n_text_layer  = 0
+whisper_model_load: n_mels        = 0
+whisper_model_load: ftype         = 0
+whisper_model_load: qntvr         = 0
+whisper_model_load: type          = 0 (unknown)
+whisper_model_load: adding 103 extra tokens
+whisper_model_load: n_langs       = -51662
+ggml_backend_alloc_ctx_tensors_from_buft_impl: all tensors in the context are already allocated
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==1256882==ERROR: AddressSanitizer: SEGV on unknown address 0x0000ffffffbb (pc 0x5bd33aa09b90 bp 0x7ffec868e6f0 sp 0x7ffec868de78 T0)
+==1256882==The signal is caused by a READ memory access.
+    #0 0x5bd33aa09b90 in __sanitizer::internal_strlen(char const*) (/tmp/whisper_replay+0x11bb90) (BuildId: e976bb72645e9d05a6ad0ecf2a9805f3200904ad)
+    #1 0x5bd33a97bc61 in printf_common(void*, char const*, __va_list_tag*) asan_interceptors.cpp.o
+    #2 0x5bd33a97c548 in __vsnprintf_chk (/tmp/whisper_replay+0x8e548) (BuildId: e976bb72645e9d05a6ad0ecf2a9805f3200904ad)
+    #3 0x5bd33aa369bb in vsnprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:68:36
+    #4 0x5bd33aa369bb in whisper_log_internal(ggml_log_level, char const*, ...) /root/fuzz_ai_robot/whispercpp-src/src/whisper.cpp:8985:18
+    #5 0x5bd33aa9019a in whisper_model_load(whisper_model_loader*, whisper_context&) /root/fuzz_ai_robot/whispercpp-src/src/whisper.cpp:1895:17
+    #6 0x5bd33aa92c07 in whisper_init_with_params_no_state /root/fuzz_ai_robot/whispercpp-src/src/whisper.cpp:3723:28
+    #7 0x5bd33aa93f8c in whisper_init_from_buffer_with_params_no_state /root/fuzz_ai_robot/whispercpp-src/src/whisper.cpp:3702:45
+    #8 0x5bd33aa940fa in whisper_init_from_buffer_with_params /root/fuzz_ai_robot/whispercpp-src/src/whisper.cpp:3751:74
+    #9 0x5bd33aa32526 in main /tmp/whisper_replay.c:20:35
+    #10 0x73aaaba2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #11 0x73aaaba2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #12 0x5bd33a956ba4 in _start (/tmp/whisper_replay+0x68ba4) (BuildId: e976bb72645e9d05a6ad0ecf2a9805f3200904ad)
+
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV (/tmp/whisper_replay+0x11bb90) (BuildId: e976bb72645e9d05a6ad0ecf2a9805f3200904ad) in __sanitizer::internal_strlen(char const*)
+==1256882==ABORTING

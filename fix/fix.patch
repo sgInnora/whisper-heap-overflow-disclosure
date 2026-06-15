@@ -1,0 +1,38 @@
+diff --git a/src/whisper.cpp b/src/whisper.cpp
+index 5ffc70a..36e80ff 100644
+--- a/src/whisper.cpp
++++ b/src/whisper.cpp
+@@ -1879,6 +1879,16 @@ static bool whisper_model_load(struct whisper_model_loader * loader, whisper_con
+                 break;
+             }
+ 
++            if (n_dims < 0 || n_dims > GGML_MAX_DIMS) {
++                WHISPER_LOG_ERROR("%s: invalid tensor dimensions: %d\n", __func__, n_dims);
++                return false;
++            }
++
++            if (length <= 0 || length > GGML_MAX_NAME) {
++                WHISPER_LOG_ERROR("%s: invalid tensor name length: %d\n", __func__, length);
++                return false;
++            }
++
+             int32_t nelements = 1;
+             int32_t ne[4] = { 1, 1, 1, 1 };
+             for (int i = 0; i < n_dims; ++i) {
+@@ -5021,6 +5031,16 @@ struct whisper_vad_context * whisper_vad_init_with_params(
+                 break;
+             }
+ 
++            if (n_dims < 0 || n_dims > GGML_MAX_DIMS) {
++                WHISPER_LOG_ERROR("%s: invalid tensor dimensions: %d\n", __func__, n_dims);
++                return nullptr;
++            }
++
++            if (length <= 0 || length > GGML_MAX_NAME) {
++                WHISPER_LOG_ERROR("%s: invalid tensor name length: %d\n", __func__, length);
++                return nullptr;
++            }
++
+             int32_t nelements = 1;
+             int32_t ne[4] = { 1, 1, 1, 1 };
+             for (int i = 0; i < n_dims; ++i) {
